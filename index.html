@@ -82,7 +82,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.72);backdrop-fi
 .orbit-wrap{position:relative;container-type:inline-size;margin:40px 36px 48px}
 .orbit-wrap .avatar-photo{margin-bottom:0}
 .orbit-ring{position:absolute;inset:-6%;border:1.5px dashed rgba(167,139,250,.45);border-radius:50%;pointer-events:none;animation:orbit-spin 40s linear infinite reverse}
-.orbit-badge{position:absolute;top:50%;left:50%;z-index:3;white-space:nowrap;font-size:.78rem;font-weight:800;letter-spacing:.01em;color:#fff;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 26px rgba(0,0,0,.45);text-shadow:0 1px 4px rgba(0,0,0,.35);animation:orbit 20s linear infinite;will-change:transform}
+.orbit-badge{position:absolute;top:50%;left:50%;z-index:3;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:.78rem;font-weight:800;letter-spacing:.01em;color:#fff;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 26px rgba(0,0,0,.45);text-shadow:0 1px 4px rgba(0,0,0,.35);animation:orbit 20s linear infinite;will-change:transform}
+.orbit-badge svg{width:15px;height:15px;flex:0 0 auto;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .orbit-badge.b1{--a:-90deg;background:linear-gradient(120deg,#2563eb,#0ea5e9)}
 .orbit-badge.b2{--a:-30deg;background:linear-gradient(120deg,#db2777,#f59e0b)}
 .orbit-badge.b3{--a:30deg;background:linear-gradient(120deg,#7c3aed,#2563eb)}
@@ -97,7 +98,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.72);backdrop-fi
 .orbit-wrap:hover .orbit-badge,.orbit-wrap:hover .orbit-ring{animation-play-state:paused}
 @media(max-width:600px){
   .orbit-wrap{margin:34px 26px 42px}
-  .orbit-badge{font-size:.66rem;padding:5px 10px}
+  .orbit-badge{font-size:.66rem;padding:5px 10px;gap:4px}
+  .orbit-badge svg{width:13px;height:13px}
 }
 @media(prefers-reduced-motion:reduce){
   .orbit-badge,.orbit-ring{animation:none}
@@ -262,12 +264,12 @@ footer{padding:36px 0;color:var(--muted);font-size:.9rem;border-top:1px solid va
         <div class="orbit-wrap">
           <div class="orbit-ring" aria-hidden="true"></div>
           <img class="avatar-photo" src="profile.jpg" alt="Md Sagor" width="900" height="880">
-          <span class="orbit-badge b1">Facebook Ads</span>
-          <span class="orbit-badge b2">Instagram Ads</span>
-          <span class="orbit-badge b3">Meta Ads</span>
-          <span class="orbit-badge b4">YouTube Ads</span>
-          <span class="orbit-badge b5">YouTube SEO</span>
-          <span class="orbit-badge b6">Social Media Marketing</span>
+          <span class="orbit-badge b1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.5 8.2h2.3V4.9h-2.3c-2.5 0-4.2 1.8-4.2 4.3v2H7.6v3.3h2.7v6.6h3.4v-6.6h2.6l.5-3.3h-3.1V9.3c0-.7.3-1.1.8-1.1z"/></svg>Facebook Ads</span>
+          <span class="orbit-badge b2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram Ads</span>
+          <span class="orbit-badge b3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.8 17.2c-2.3 0-3.8-2.3-3.8-5.2s1.5-5.2 3.8-5.2c3.9 0 6.5 10.4 10.4 10.4 2.3 0 3.8-2.3 3.8-5.2s-1.5-5.2-3.8-5.2c-3.9 0-6.5 10.4-10.4 10.4z"/></svg>Meta Ads</span>
+          <span class="orbit-badge b4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9.3v5.4l4.8-2.7z"/></svg>YouTube Ads</span>
+          <span class="orbit-badge b5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/><path d="M7.6 13v-2M10.5 13V8.8M13.4 13V7"/></svg>YouTube SEO</span>
+          <span class="orbit-badge b6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 10.2v3.6l3.8.7 1.9 5h2.4l-1.7-4.8L20 18.2V5L7 9.6H3v.6z"/><path d="M16.8 8.6c1.2 1.6 1.2 5.2 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Social Media Marketing</span>
         </div>
         <h3>Md Sagor</h3>
         <p>Digital marketer from Bangladesh. I run ad campaigns for businesses and publish daily videos on my own channels — so I test everything on my own brands first.</p>
