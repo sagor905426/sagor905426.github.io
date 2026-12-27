@@ -170,6 +170,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.72);backdrop-fi
 .wt4{background:linear-gradient(135deg,#1e1b4b,#7c3aed 60%,#db2777)}
 .wt-game{background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.28) 34px 40px,transparent 40px 74px),linear-gradient(135deg,#052e16,#059669 45%,#0ea5e9 80%,#7c3aed);font-size:1.28rem}
 .game-play{margin-top:18px;padding:11px 24px}
+.game-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.game-btns .btn{padding:11px 20px}
+.game-btns .game-play{margin-top:0}
+.btn-download{background:linear-gradient(92deg,#059669,#16a34a 55%,#00b8ff)!important;color:#fff!important;border:none!important;box-shadow:0 10px 28px rgba(22,163,74,.45)}
+.btn-share{background:linear-gradient(92deg,#f59e0b,#ec4899 60%,#7c3aed)!important;color:#fff!important;border:none!important;box-shadow:0 10px 28px rgba(236,72,153,.4);cursor:pointer;font:inherit;font-weight:800}
+#gameShareToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);z-index:999;background:rgba(6,40,28,.95);border:1.5px solid #4ade80;color:#d1fae5;font-weight:800;padding:12px 22px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:94vw;text-align:center}
+#gameShareToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .work-body{padding:24px 26px 28px}
 .work-body p{color:var(--muted);font-size:.95rem}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
@@ -571,7 +578,13 @@ header{box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 12px 34px rgba(0,0,0,.55
         <div class="work-body">
           <p>আমার নিজের বানানো রেসিং গেম! Drive <b>সাগরের টেসলা</b> on the <b>বেখৈরহাটি টু নেত্রকোনা</b> route — গ্রামের রাস্তা থেকে শহর পর্যন্ত। Pick up passengers at 3 stations (বেখৈরহাটি, মদনপুর, নেত্রকোনা ব্রিজ), dodge traffic, refuel at the ⛽ petrol pump, and race to the finish. Works on PC &amp; mobile, and you can install it on your phone like an app.</p>
           <div class="meta"><span>🏁 Racing Game</span><span>🚉 3 Stations</span><span>🧑‍🤝‍🧑 Passengers</span><span>⛽ Petrol Pump</span><span>📱 PC + Mobile</span><span>⬇️ Installable</span></div>
-          <a class="btn btn-primary game-play" href="https://sagor905426.github.io/sagor-racing-game/" target="_blank" rel="noopener">🎮 খেলো / Play</a>
+          <div class="game-btns">
+            <a class="btn btn-primary game-play" href="https://sagor905426.github.io/sagor-racing-game/" target="_blank" rel="noopener">🎮 খেলো / Play</a>
+            <a class="btn btn-download" href="https://sagor905426.github.io/sagor-racing-game/" target="_blank" rel="noopener">📱 ডাউনলোড / ইনস্টল করো</a>
+            <a class="btn btn-outline" href="https://github.com/sagor905426/sagor-racing-game/archive/refs/heads/main.zip" download>⬇️ অফলাইন ZIP ডাউনলোড</a>
+            <button class="btn btn-share" id="btnGameShare" type="button">📤 শেয়ার করো</button>
+          </div>
+          <p style="margin-top:12px;font-size:.88rem">📱 ফোনে ইনস্টল করলে অ্যাপের মতো খুলবে, ইন্টারনেট ছাড়াও খেলা যাবে। ZIP নামিয়ে <b>index.html</b> খুললেও অফলাইনে চলবে।</p>
         </div>
       </div>
       <div class="card work-card">
@@ -872,6 +885,29 @@ document.querySelectorAll('.faq-item button').forEach(function(b){
     });
   });
 })();
+
+// Share the racing game (native share sheet, else copy link)
+(function(){
+  var btn=document.getElementById('btnGameShare');
+  var toast=document.getElementById('gameShareToast');
+  var GAME_URL='https://sagor905426.github.io/sagor-racing-game/';
+  var timer=null;
+  function showToast(msg){if(!toast)return;toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3200)}
+  function copyLink(){
+    function done(){showToast('✅ গেমের লিংক কপি হয়েছে! বন্ধুদের পাঠিয়ে দাও 📤')}
+    function fail(){showToast('🔗 গেমের লিংক: '+GAME_URL)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(GAME_URL).then(done).catch(fallback)}
+    else fallback();
+    function fallback(){try{var ta=document.createElement('textarea');ta.value=GAME_URL;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);if(ok)done();else fail()}catch(e){fail()}}
+  }
+  if(btn)btn.addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:'সাগরের টেসলা — Sagor Racing',text:'🚐 আমার বানানো গেম খেলো! বেখৈরহাটি টু নেত্রকোনা — সাগরের টেসলা 🏁 ফোনে ডাউনলোড/ইনস্টল করে খেলা যাবে:',url:GAME_URL})
+      .catch(function(err){if(!err||err.name!=='AbortError')copyLink()});
+    }else copyLink();
+  });
+})();
 </script>
+<div id="gameShareToast" role="status" aria-live="polite"></div>
 </body>
 </html>
