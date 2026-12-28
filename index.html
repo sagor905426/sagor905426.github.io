@@ -595,25 +595,23 @@ a{color:#1d4ed8}a:hover{color:#6d28d9}
 footer{background:rgba(255,255,255,.88)!important;color:#334155!important;border-top:1px solid #c7d2fe!important}
 ::selection{background:rgba(167,139,250,.45)!important;color:#0a1f4d!important}
 
-/* Wave letters in headings: moderate per-letter wave (Sagor said the
-   previous very dramatic wave was too much, so this is toned down a
-   bit but still clearly visible). Every letter rises, dips, tilts
-   slightly and grows a little in turn, left to right, all the time
-   (no on-screen gating). The large negative delay offset means every
-   letter is already mid-wave the moment the page loads, so the wave
-   is visible at once. Headings get extra line-height/padding so
-   rising letters have room and do not crash into the line
-   above/below. */
-h1,h2{padding-block:.24em;line-height:1.30!important}
+/* Wave letters in headings: gentle per-letter wave (Sagor asked to
+   reduce it further, so this is soft and calm but still visible).
+   Every letter rises and dips a little in turn, left to right, all
+   the time (no on-screen gating). The large negative delay offset
+   means every letter is already mid-wave the moment the page loads.
+   Headings get a little extra line-height/padding so rising letters
+   have room and do not crash into the line above/below. */
+h1,h2{padding-block:.16em;line-height:1.24!important}
 .wave-word{display:inline-block;white-space:nowrap}
 .wave-letter{display:inline-block;will-change:transform;transform-origin:50% 85%;
-  animation:wave-letter 1.25s ease-in-out infinite;
-  animation-delay:calc(var(--i)*70ms - 15s)}
+  animation:wave-letter 1.6s ease-in-out infinite;
+  animation-delay:calc(var(--i)*80ms - 15s)}
 @keyframes wave-letter{
-  0%,100%{transform:translateY(.14em) rotate(5deg) scale(.97)}
-  25%{transform:translateY(-.12em) rotate(-3deg) scale(1.05)}
-  50%{transform:translateY(-.38em) rotate(-6deg) scale(1.12)}
-  75%{transform:translateY(-.08em) rotate(3deg) scale(1.04)}
+  0%,100%{transform:translateY(.06em) rotate(2deg) scale(.99)}
+  25%{transform:translateY(-.05em) rotate(-1deg) scale(1.02)}
+  50%{transform:translateY(-.18em) rotate(-3deg) scale(1.05)}
+  75%{transform:translateY(-.04em) rotate(1deg) scale(1.01)}
 }
 /* Gradient word: paint the gradient per letter so transformed
    letters stay visible instead of relying on the parent's clip. */
