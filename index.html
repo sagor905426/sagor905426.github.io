@@ -398,6 +398,33 @@ section{padding:72px 0}
 footer{color:var(--muted);border-top:1px solid var(--line);background:#fff}
 .picker-btns button,.faq-item button{color:var(--ink)}
 ::selection{background:rgba(14,159,110,.35);color:#10231c}
+/* ===== Contrast fix: dark readable text on light ===== */
+:root{--ink:#0c1f17;--muted:#33463c}
+body,h1,h2,h3,h4,p,li,td,label{color:var(--ink)}
+h2,.hero h1{color:#0c1f17;text-shadow:none}
+.logo{text-shadow:none}
+.lead,.hero p,.card p,.skill p,.step p,.work-body p,.social-card p,.faq-body,.t-item p,.hero-card p,.stat span,.price small,footer{color:#33463c}
+.eyebrow{background:#dff2e6;border:1px solid #9fc9b4;color:#084c38;box-shadow:none}
+.cb-label{color:#0c1f17}.cb-label small{color:#33463c}
+.picker-panel p{color:#33463c}
+.picker-btns button{background:#fff;border-color:#b9cec0;color:#0c1f17;box-shadow:0 8px 20px rgba(16,35,28,.08)}
+.picker-btns button.active{background:#dff2e6;color:#0c1f17;box-shadow:0 10px 24px rgba(11,107,79,.18)}
+.pricing-table td,.pricing-table td:first-child{color:#0c1f17}
+.pricing-table .pop{background:#dff2e6}
+.check{color:#0b6b4f}
+.tool-card label{color:#0c1f17}
+.tool-card input::placeholder{color:#5b6b62;opacity:1}
+.tool-result span{color:#33463c}
+.tool-result b,.stat b,.price b,.social-card .go,.t-item span{background:none;-webkit-background-clip:initial;background-clip:initial;color:#0b6b4f;filter:none}
+.faq-item .plus{color:#0b6b4f}
+.faq-item.open{background:#f0f7f2}
+.btn-ghost,.btn-outline{text-shadow:none;box-shadow:0 8px 20px rgba(16,35,28,.08)}
+.social-links a:hover{color:#084c38;border-color:#0b6b4f}
+.contact h2{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;filter:none}
+.contact p{color:#e6f4ec}
+.contact .contact-btn{background:#fff;color:#0c1f17}
+.contact .cb-label small{color:#33463c}
+.hero::before,.hero::after{opacity:.35}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2851365998535392" crossorigin="anonymous"></script>
 </head>
