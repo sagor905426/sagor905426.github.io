@@ -355,6 +355,49 @@ header{box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 12px 34px rgba(0,0,0,.55
   .hero::before,.hero::after,.avatar-photo{animation:none}
   .btn,.card,.skill,.step,.social-card,.stat,.hero-card{transition:none}
 }
+
+/* ===== Light premium theme (inspired by reference layout feel; original styling) ===== */
+:root{--bg:#f7f8f5;--bg2:#eef4ef;--ink:#10231c;--muted:#5b6b62;--violet:#0b6b4f;--cyan:#0e9f6e;--emerald:#16a34a;--pink:#f59e0b;--grad:linear-gradient(92deg,#0b6b4f,#0e9f6e 55%,#f59e0b);--grad-btn:linear-gradient(92deg,#0b6b4f,#0e9f6e);--card:#ffffff;--line:#dfe8e0;--radius:18px;--shadow:0 14px 36px rgba(16,35,28,.09)}
+body{background:radial-gradient(900px 480px at 88% -5%,rgba(14,159,110,.16),transparent 60%),radial-gradient(800px 460px at -10% 28%,rgba(245,158,11,.12),transparent 55%),linear-gradient(180deg,#fbfcfa,#f2f6f1 48%,#fbfcfa);color:var(--ink)}
+a{color:#0b6b4f}a:hover{color:#084c38}
+header{background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(16,35,28,.05)}
+.logo{color:var(--ink)}.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav nav a{color:#33463c}.nav nav a:hover{color:#0b6b4f}
+section{padding:72px 0}
+.eyebrow,.hero .role{color:#0b6b4f}
+.lead,.hero p,.card p,.skill p,.step p,.work-card p,.social-card p,.faq-body,.t-item p{color:var(--muted)}
+.hero{padding:76px 0 64px}
+.hero h1{color:var(--ink)}
+.btn-primary{background:var(--grad-btn);box-shadow:0 12px 28px rgba(11,107,79,.28)}
+.btn-ghost{border:1.5px solid #b9cec0;color:#0b6b4f;background:#fff}
+.btn-ghost:hover{border-color:#0b6b4f;color:#084c38}
+.btn-outline{border:1.5px solid #9fc9b4;color:#0b6b4f;background:#eef7f1}
+.btn-outline:hover{color:#084c38;border-color:#0b6b4f}
+.hero-card,.card,.skill,.step,.stat,.work-card,.social-card,.tool-card,.panel,.picker-panel,.faq-item{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:none}
+.hero-card:hover,.card:hover,.skill:hover,.step:hover,.social-card:hover,.stat:hover{border-color:#9fc9b4;box-shadow:0 22px 48px rgba(16,35,28,.13)}
+.hero-card p{color:var(--muted)}
+.orbit-wrap::before{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.75),transparent 52%),linear-gradient(145deg,#0b6b4f,#0e9f6e 52%,#f59e0b 115%);box-shadow:0 24px 54px rgba(11,107,79,.28)}
+.orbit-ring{border-color:rgba(11,107,79,.35)}
+.avatar-photo{filter:drop-shadow(0 20px 28px rgba(16,35,28,.28))}
+.contact-btn{color:var(--ink);border:1px solid var(--line);background:#fff;box-shadow:0 8px 20px rgba(16,35,28,.08)}
+.contact-btn:hover{color:var(--ink);box-shadow:0 14px 30px rgba(16,35,28,.13)}
+.card li{color:#33463c}.card li::before{color:#0e9f6e}
+.price{border-top-color:var(--line)}
+.step .num{background:var(--grad-btn);box-shadow:0 10px 22px rgba(11,107,79,.3)}
+.pricing-table{background:#fff;color:var(--ink)}
+.pricing-table th{background:#0b3d2c;color:#fff}
+.pricing-table td{border-color:var(--line);box-shadow:none;color:#33463c}
+.pricing-table tr:hover td{background:#f0f7f2}
+.pricing-table tr:hover td.pop{background:#dff2e6}
+.tool-card input{background:#f7faf7;border:1px solid var(--line);color:var(--ink);box-shadow:inset 0 2px 6px rgba(16,35,28,.06)}
+.tool-result{background:#eef7f1;color:#0b3d2c;box-shadow:none;border:1px solid #cfe5d6}
+.tags span,.meta span{background:#eef7f1;color:#0b6b4f;border:1px solid #cfe5d6;box-shadow:none}
+.social-links a{background:#fff;color:#0b6b4f;border:1px solid var(--line);box-shadow:0 8px 20px rgba(16,35,28,.08)}
+.contact{background:linear-gradient(160deg,#0b3d2c,#0b6b4f);border:1px solid #0b6b4f;box-shadow:0 30px 70px rgba(11,61,44,.3)}
+.contact p{color:#d7eade}
+footer{color:var(--muted);border-top:1px solid var(--line);background:#fff}
+.picker-btns button,.faq-item button{color:var(--ink)}
+::selection{background:rgba(14,159,110,.35);color:#10231c}
 </style>
 </head>
 <body>
