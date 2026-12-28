@@ -595,18 +595,25 @@ a{color:#1d4ed8}a:hover{color:#6d28d9}
 footer{background:rgba(255,255,255,.88)!important;color:#334155!important;border-top:1px solid #c7d2fe!important}
 ::selection{background:rgba(167,139,250,.45)!important;color:#0a1f4d!important}
 
-/* Wave letters in headings: each letter gently rises in turn.
-   Small amplitude + slow pace keep the text easy to read.
-   Letters only animate while their heading is on screen (.wave-on). */
+/* Wave letters in headings: STRONG, clearly visible per-letter wave.
+   Every letter bounces up/down in turn, left to right, all the time
+   (no on-screen gating). The large negative delay offset means every
+   letter is already mid-wave the moment the page loads instead of
+   waiting seconds for its turn, so the wave is visible immediately. */
+h1,h2{padding-block:.16em}
 .wave-word{display:inline-block;white-space:nowrap}
-.wave-letter{display:inline-block;will-change:transform}
-.wave-on .wave-letter{animation:wave-letter 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*60ms)}
-@keyframes wave-letter{0%,100%{transform:translateY(0)}50%{transform:translateY(-.13em)}}
+.wave-letter{display:inline-block;will-change:transform;transform-origin:50% 80%;
+  animation:wave-letter 1.4s ease-in-out infinite;
+  animation-delay:calc(var(--i)*90ms - 14s)}
+@keyframes wave-letter{
+  0%,100%{transform:translateY(.10em) rotate(3deg)}
+  50%{transform:translateY(-.30em) rotate(-3deg) scale(1.06)}
+}
 /* Gradient word: paint the gradient per letter so transformed
    letters stay visible instead of relying on the parent's clip. */
 .hero h1 .grad .wave-letter{background:linear-gradient(92deg,#2563eb,#7c3aed 52%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(prefers-reduced-motion:reduce){
-  .wave-on .wave-letter{animation:none!important;transform:none!important}
+  .wave-letter{animation:none!important;transform:none!important}
 }
 
 /* ===== Bottom contact icons: modern glass + glossy squircle tiles =====
@@ -1276,17 +1283,8 @@ document.querySelectorAll('.faq-item button').forEach(function(b){
     while(walker.nextNode()) texts.push(walker.currentNode);
     texts.forEach(splitText);
   });
-  // Animate only headings currently on screen (phone performance).
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        e.target.classList.toggle('wave-on',e.isIntersecting);
-      });
-    },{threshold:0.15});
-    headings.forEach(function(h){ io.observe(h); });
-  }else{
-    headings.forEach(function(h){ h.classList.add('wave-on'); });
-  }
+  // Wave runs on every heading all the time, starting immediately.
+  headings.forEach(function(h){ h.classList.add('wave-on'); });
 })();
 </script>
 </body>
