@@ -595,6 +595,19 @@ a{color:#1d4ed8}a:hover{color:#6d28d9}
 footer{background:rgba(255,255,255,.88)!important;color:#334155!important;border-top:1px solid #c7d2fe!important}
 ::selection{background:rgba(167,139,250,.45)!important;color:#0a1f4d!important}
 
+/* Wave letters in headings: each letter gently rises in turn.
+   Small amplitude + slow pace keep the text easy to read.
+   Letters only animate while their heading is on screen (.wave-on). */
+.wave-word{display:inline-block;white-space:nowrap}
+.wave-letter{display:inline-block;will-change:transform}
+.wave-on .wave-letter{animation:wave-letter 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*60ms)}
+@keyframes wave-letter{0%,100%{transform:translateY(0)}50%{transform:translateY(-.13em)}}
+/* Gradient word: paint the gradient per letter so transformed
+   letters stay visible instead of relying on the parent's clip. */
+.hero h1 .grad .wave-letter{background:linear-gradient(92deg,#2563eb,#7c3aed 52%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:reduce){
+  .wave-on .wave-letter{animation:none!important;transform:none!important}
+}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2851365998535392" crossorigin="anonymous"></script>
 </head>
@@ -1157,5 +1170,55 @@ document.querySelectorAll('.faq-item button').forEach(function(b){
 })();
 </script>
 <div id="gameShareToast" role="status" aria-live="polite"></div>
+<script>
+// Split every h1/h2 into per-letter spans so each letter can wave.
+// Words stay wrapped (nowrap) so line breaks still happen between
+// words, nested markup (e.g. the gradient span) is preserved, and
+// the heading keeps its full text as aria-label for screen readers.
+(function(){
+  var headings=document.querySelectorAll('h1,h2');
+  headings.forEach(function(h){
+    var label=h.textContent.replace(/\s+/g,' ').trim();
+    if(!label) return;
+    h.setAttribute('aria-label',label);
+    var index=0;
+    function splitText(node){
+      var frag=document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function(part){
+        if(!part) return;
+        if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+        var word=document.createElement('span');
+        word.className='wave-word';
+        word.setAttribute('aria-hidden','true');
+        Array.from(part).forEach(function(ch){
+          var letter=document.createElement('span');
+          letter.className='wave-letter';
+          letter.style.setProperty('--i',index++);
+          letter.textContent=ch;
+          word.appendChild(letter);
+        });
+        frag.appendChild(word);
+      });
+      node.parentNode.replaceChild(frag,node);
+    }
+    // Collect text nodes first; replacing while walking would skip nodes.
+    var walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);
+    var texts=[];
+    while(walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(splitText);
+  });
+  // Animate only headings currently on screen (phone performance).
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        e.target.classList.toggle('wave-on',e.isIntersecting);
+      });
+    },{threshold:0.15});
+    headings.forEach(function(h){ io.observe(h); });
+  }else{
+    headings.forEach(function(h){ h.classList.add('wave-on'); });
+  }
+})();
+</script>
 </body>
 </html>
