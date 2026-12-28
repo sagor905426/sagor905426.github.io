@@ -595,19 +595,23 @@ a{color:#1d4ed8}a:hover{color:#6d28d9}
 footer{background:rgba(255,255,255,.88)!important;color:#334155!important;border-top:1px solid #c7d2fe!important}
 ::selection{background:rgba(167,139,250,.45)!important;color:#0a1f4d!important}
 
-/* Wave letters in headings: STRONG, clearly visible per-letter wave.
-   Every letter bounces up/down in turn, left to right, all the time
-   (no on-screen gating). The large negative delay offset means every
-   letter is already mid-wave the moment the page loads instead of
-   waiting seconds for its turn, so the wave is visible immediately. */
-h1,h2{padding-block:.16em}
+/* Wave letters in headings: VERY dramatic per-letter wave (Sagor asked
+   for much more wave). Every letter leaps high, dips low, tilts and
+   grows in turn, left to right, all the time (no on-screen gating).
+   The large negative delay offset means every letter is already
+   mid-wave the moment the page loads, so the wave is visible at once.
+   Headings get extra line-height/padding so leaping letters have room
+   and do not crash into the line above/below. */
+h1,h2{padding-block:.34em;line-height:1.38!important}
 .wave-word{display:inline-block;white-space:nowrap}
-.wave-letter{display:inline-block;will-change:transform;transform-origin:50% 80%;
-  animation:wave-letter 1.4s ease-in-out infinite;
-  animation-delay:calc(var(--i)*90ms - 14s)}
+.wave-letter{display:inline-block;will-change:transform;transform-origin:50% 85%;
+  animation:wave-letter 1.05s ease-in-out infinite;
+  animation-delay:calc(var(--i)*75ms - 15s)}
 @keyframes wave-letter{
-  0%,100%{transform:translateY(.10em) rotate(3deg)}
-  50%{transform:translateY(-.30em) rotate(-3deg) scale(1.06)}
+  0%,100%{transform:translateY(.24em) rotate(9deg) scale(.94)}
+  25%{transform:translateY(-.20em) rotate(-5deg) scale(1.10)}
+  50%{transform:translateY(-.58em) rotate(-10deg) scale(1.22)}
+  75%{transform:translateY(-.12em) rotate(5deg) scale(1.08)}
 }
 /* Gradient word: paint the gradient per letter so transformed
    letters stay visible instead of relying on the parent's clip. */
